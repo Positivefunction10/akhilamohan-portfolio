@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy, lists and links live in `src/content/portfolio.ts`; section components only render it. Why: the owner adds skills, projects and links without touching layout code.
+- Colours, gradients and glows are tokens in `src/styles.css` with a dark (default) and light theme; components never hard-code colours. Why: both themes must keep the cosmic blue look.

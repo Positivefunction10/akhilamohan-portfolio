@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Starfield } from "@/components/cosmos/Starfield";
+import { Welcome } from "@/components/cosmos/Welcome";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+import { Education } from "@/components/sections/Education";
+import { Hero } from "@/components/sections/Hero";
+import { Interests } from "@/components/sections/Interests";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
+
+const title = "Akhila Mohan Reddy — AI & ML Student Portfolio";
+const description =
+  "The personal universe of Akhila Mohan Reddy, a B.Tech Computer Science student specializing in AI & ML who loves technology, astronomy and discovery.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative min-h-screen overflow-x-clip">
+      <Starfield />
+      <Welcome />
+      <Navbar />
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Education />
+        <Skills />
+        <Interests />
+        <Projects />
+        <Contact />
+      </main>
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
