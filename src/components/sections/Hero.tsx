@@ -1,30 +1,17 @@
 import { ArrowDown, Send, UserRound } from "lucide-react";
 
-import { Planet } from "@/components/cosmos/Planet";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/content/portfolio";
 
 export function Hero() {
   return (
     <section id="home" className="relative flex min-h-svh items-center px-6 pb-20 pt-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Planet tone="violet" ring float="slow" className="absolute right-[6%] top-[16%] size-14 sm:size-20" />
-        <Planet tone="cyan" float="fast" className="absolute bottom-[14%] left-[5%] size-8 sm:size-12" />
-        {[8, 22, 55, 72, 90].map((left, i) => (
-          <span
-            key={left}
-            className="particle"
-            style={{ left: `${left}%`, top: `${25 + ((i * 23) % 55)}%`, animationDelay: `${i * 1.7}s` }}
-          />
-        ))}
-      </div>
-
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <div className="min-w-0">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
             Mission log · Earth, Milky Way
           </p>
-          <h1 className="mt-5 text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-hero text-5xl font-bold leading-[1.1] sm:text-6xl lg:text-7xl">
             Hello, I'm <span className="text-cosmic">{profile.name}</span>
           </h1>
           <ul className="mt-6 flex flex-wrap gap-2">

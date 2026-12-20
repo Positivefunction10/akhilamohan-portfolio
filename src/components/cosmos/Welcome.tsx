@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { profile } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
-import { Planet } from "./Planet";
 import { SpaceCat } from "./SpaceCat";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -49,21 +48,11 @@ export function Welcome() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="nebula nebula-1 -left-32 top-0 h-96 w-96" />
         <div className="nebula nebula-2 -right-32 bottom-0 h-[28rem] w-[28rem]" />
-        <Planet tone="violet" ring float="slow" className="absolute left-[8%] top-[14%] size-16 sm:size-24" />
-        <Planet tone="cyan" float="fast" className="absolute bottom-[12%] right-[10%] size-10 sm:size-16" />
-        <Planet tone="blue" float="med" className="absolute right-[18%] top-[18%] size-6 sm:size-9" />
-        {[12, 28, 46, 63, 81].map((left, i) => (
-          <span
-            key={left}
-            className="particle"
-            style={{ left: `${left}%`, top: `${20 + ((i * 17) % 60)}%`, animationDelay: `${i * 1.3}s` }}
-          />
-        ))}
       </div>
 
       <div className="relative z-10 flex max-w-2xl flex-col items-center text-center">
         <div className="welcome-in" style={delay(100)}>
-          <SpaceCat className="size-40 sm:size-52" />
+          <SpaceCat className="size-28 sm:size-36" />
         </div>
         <p
           className="welcome-in mt-6 font-mono text-xs uppercase tracking-[0.35em] text-cyan sm:text-sm"
