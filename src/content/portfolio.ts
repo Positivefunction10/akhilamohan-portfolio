@@ -108,36 +108,32 @@ export const interests: {
   title: string;
   text: string;
   icon: LucideIcon;
-  planet: "blue" | "violet" | "cyan";
-  ring: boolean;
+  /** Shown on the back of the card when it is flipped. */
+  details: string[];
 }[] = [
   {
     title: "Astronomy & Space Exploration",
     text: "Exploring planets, stars, galaxies, black holes, and the mysteries of the universe.",
     icon: Telescope,
-    planet: "violet",
-    ring: true,
+    details: ["Planets and stars", "Galaxies", "Black holes", "The mysteries of the universe"],
   },
   {
     title: "Technology & Innovation",
     text: "Discovering emerging technologies and understanding how they can improve our everyday lives.",
     icon: Cpu,
-    planet: "blue",
-    ring: false,
+    details: ["Emerging technologies", "New ideas and inventions", "Innovation that makes everyday life easier"],
   },
   {
     title: "Artificial Intelligence",
     text: "Exploring AI tools, their applications, and their potential to transform the future.",
     icon: Bot,
-    planet: "cyan",
-    ring: false,
+    details: ["AI tools", "Real-world applications of AI", "How AI can transform the future"],
   },
   {
     title: "Research & Discovery",
     text: "Researching new subjects, discovering interesting facts, and continuously expanding my knowledge.",
     icon: Microscope,
-    planet: "blue",
-    ring: true,
+    details: ["Researching new subjects", "Discovering interesting facts", "Continuously expanding my knowledge"],
   },
 ];
 

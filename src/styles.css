@@ -337,6 +337,24 @@
   animation: planet-spin 14s linear infinite;
 }
 
+/* Flip cards: both faces share one grid cell, so the card is as tall as the taller face. */
+.flip-card { perspective: 1400px; }
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  transition: opacity 0s linear 0.3s;
+}
+.flip-back { transform: rotateY(180deg); opacity: 0; }
+.flip-inner.is-flipped .flip-front { opacity: 0; }
+.flip-inner.is-flipped .flip-back { opacity: 1; }
+
 .reveal {
   opacity: 0;
   transform: translateY(28px);
