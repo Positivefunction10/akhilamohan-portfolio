@@ -50,7 +50,7 @@ export function Navbar() {
         <a
           href="#home"
           aria-label={`${profile.name} — home`}
-          className="bg-cosmic glow flex size-10 shrink-0 items-center justify-center rounded-full font-display text-xs font-extrabold tracking-wider text-primary-foreground"
+          className="bg-cosmic glow flex h-10 shrink-0 items-center justify-center rounded-full px-3.5 font-hero text-sm font-bold tracking-wide text-primary-foreground"
         >
           {profile.initials}
         </a>
