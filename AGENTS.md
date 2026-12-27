@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 
 - All portfolio copy, lists and links live in `src/content/portfolio.ts`; section components only render it. Why: the owner adds skills, projects and links without touching layout code.
-- Colours, gradients and glows are tokens in `src/styles.css` with a dark (default) and light theme; components never hard-code colours. Why: both themes must keep the cosmic blue look.
+- Colours, gradients and glows are tokens in `src/styles.css` with a dark (default) and light theme; components never hard-code colours. Why: both themes must keep the current universe identity.

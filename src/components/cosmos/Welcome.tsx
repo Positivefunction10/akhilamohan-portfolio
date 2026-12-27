@@ -6,6 +6,7 @@ import { profile } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
 import { SpaceCat } from "./SpaceCat";
+import { Starfield } from "./Starfield";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -45,10 +46,7 @@ export function Welcome() {
       )}
       style={{ backgroundImage: "var(--space-gradient)" }}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="nebula nebula-1 -left-32 top-0 h-96 w-96" />
-        <div className="nebula nebula-2 -right-32 bottom-0 h-[28rem] w-[28rem]" />
-      </div>
+      <Starfield />
 
       <div className="relative z-10 flex max-w-2xl flex-col items-center text-center">
         <div className="welcome-in" style={delay(100)}>
