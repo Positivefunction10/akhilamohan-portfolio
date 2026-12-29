@@ -138,6 +138,15 @@
   --mascot-glass: oklch(0.82 0 0 / 28%);
   --mascot-blush: oklch(0.8 0.1 15);
   --mascot-accent: oklch(0.72 0 0);
+  --saturn-light: oklch(0.84 0.055 80);
+  --saturn-mid: oklch(0.58 0.055 70);
+  --planet-shadow: oklch(0.08 0 0);
+  --saturn-ring: oklch(0.76 0.035 80 / 80%);
+  --neptune-light: oklch(0.73 0.08 235);
+  --neptune-mid: oklch(0.4 0.11 250);
+  --sun-light: oklch(0.98 0.09 100);
+  --sun-edge: oklch(0.65 0.16 55);
+  --sun-glow: oklch(0.75 0.12 65 / 24%);
 }
 .dark {
   color-scheme: dark;
@@ -167,8 +176,78 @@
 .universe-scenery { opacity: 0.13; }
 .dark .universe-scenery { opacity: 0.65; }
 .universe-scenery img { object-position: center; }
+.celestial-saturn, .celestial-neptune, .celestial-sun {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.dark .celestial-saturn, .dark .celestial-neptune, .dark .celestial-sun { opacity: 0.85; }
+.celestial-saturn {
+  width: clamp(60px, 8vw, 105px);
+  aspect-ratio: 1;
+  left: 6%;
+  top: 18%;
+  background: radial-gradient(circle at 30% 25%, var(--saturn-light), var(--saturn-mid) 50%, var(--planet-shadow) 83%);
+  box-shadow: inset -12px -9px 20px var(--planet-shadow);
+  transform: rotate(-24deg);
+}
+.celestial-saturn::after {
+  content: "";
+  position: absolute;
+  inset: 35% -45%;
+  border: 7px double var(--saturn-ring);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--saturn-ring) 35%, transparent);
+}
+.celestial-neptune {
+  width: clamp(42px, 5vw, 70px);
+  aspect-ratio: 1;
+  right: 5%;
+  bottom: 18%;
+  background: radial-gradient(circle at 28% 25%, var(--neptune-light), var(--neptune-mid) 50%, var(--planet-shadow) 90%);
+  box-shadow: inset -9px -7px 14px var(--planet-shadow);
+}
+.celestial-sun {
+  width: clamp(30px, 4vw, 48px);
+  aspect-ratio: 1;
+  left: 4%;
+  bottom: 8%;
+  background: radial-gradient(circle at 38% 35%, var(--sun-light), var(--sun-edge));
+  box-shadow: 0 0 25px 7px var(--sun-glow), 0 0 70px 20px var(--sun-glow);
+}
+.shooting-star {
+  position: absolute;
+  width: clamp(90px, 14vw, 180px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--star));
+  transform: rotate(32deg);
+  opacity: 0;
+  animation: meteor-fall 4.8s linear infinite;
+}
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 8px 2px var(--star);
+}
+.shooting-star-one { top: 8%; left: 15%; }
+.shooting-star-two { top: 32%; left: 48%; animation-delay: 2.4s; }
+@keyframes meteor-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(32deg); }
+  6% { opacity: 0.95; }
+  32% { opacity: 0.85; }
+  42%, 100% { opacity: 0; transform: translate3d(40vw, 25vw, 0) rotate(32deg); }
+}
 @media (max-width: 767px) {
+  .universe-scenery { top: 10%; width: 64px; height: 64px; }
   .dark .universe-scenery { opacity: 0.45; }
+  .celestial-saturn { left: 8%; top: 10%; width: 42px; }
+  .celestial-neptune { right: 3%; bottom: 10%; }
 }
 
 @layer base {
@@ -399,4 +478,5 @@
   }
   .reveal { opacity: 1; transform: none; }
   .welcome-in { opacity: 1; animation: none; }
+  .shooting-star { display: none; }
 }
