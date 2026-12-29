@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Starfield } from "@/components/cosmos/Starfield";
+import { SolarSystem } from "@/components/cosmos/SolarSystem";
 import { Welcome } from "@/components/cosmos/Welcome";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -41,6 +42,7 @@ function Index() {
         <About />
         <Education />
         <Skills />
+        <SolarSystem />
         <Interests />
         <Projects />
         <Contact />

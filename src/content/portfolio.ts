@@ -170,3 +170,12 @@ export const contacts: { label: string; value: string; icon: LucideIcon; url?: s
 ];
 
 export const footerLine = "Made with curiosity, creativity & a little cosmic magic.";
+
+export const solarSystem = {
+  title: "A Little Cosmic Perspective",
+  caption: "Our solar system · An artistic view, not to scale",
+  description: "The Sun surrounded by the orbits of Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune.",
+  pause: "Pause orbits",
+  resume: "Resume orbits",
+  planets: ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"],
+};

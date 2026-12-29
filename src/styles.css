@@ -147,6 +147,13 @@
   --sun-light: oklch(0.98 0.09 100);
   --sun-edge: oklch(0.65 0.16 55);
   --sun-glow: oklch(0.75 0.12 65 / 24%);
+  --mercury-surface: oklch(0.63 0.01 70);
+  --venus-surface: oklch(0.8 0.09 80);
+  --earth-surface: oklch(0.6 0.1 230);
+  --earth-land: oklch(0.63 0.08 145);
+  --mars-surface: oklch(0.6 0.12 40);
+  --jupiter-surface: oklch(0.74 0.05 65);
+  --uranus-surface: oklch(0.79 0.07 200);
 }
 .dark {
   color-scheme: dark;
@@ -173,6 +180,65 @@
   --shadow-card: 0 24px 60px -30px oklch(0 0 0 / 90%);
 }
 
+.solar-system {
+  position: relative;
+  width: min(100%, 510px);
+  aspect-ratio: 1;
+}
+.solar-center {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--sun-light), var(--sun-edge));
+  box-shadow: 0 0 30px 10px var(--sun-glow), 0 0 90px 24px var(--sun-glow);
+}
+.solar-orbit {
+  position: absolute;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  left: calc((100% - var(--orbit-size)) / 2);
+  top: calc((100% - var(--orbit-size)) / 2);
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-radius: 50%;
+  animation: solar-revolve var(--orbit-duration) linear infinite;
+  animation-delay: var(--orbit-delay);
+}
+.solar-system[data-paused="true"] .solar-orbit { animation-play-state: paused; }
+@keyframes solar-revolve {
+  from { transform: rotate(var(--orbit-angle)); }
+  to { transform: rotate(calc(var(--orbit-angle) + 360deg)); }
+}
+.solar-body {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(6px, 1.8vw, 12px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 28% 25%, var(--surface), var(--planet-shadow));
+  box-shadow: 0 0 6px color-mix(in oklab, var(--surface) 22%, transparent);
+}
+.solar-body-mercury { --surface: var(--mercury-surface); }
+.solar-body-venus { --surface: var(--venus-surface); }
+.solar-body-earth { --surface: var(--earth-surface); background: radial-gradient(ellipse at 30% 30%, var(--earth-land), var(--earth-surface) 45%, var(--planet-shadow)); }
+.solar-body-mars { --surface: var(--mars-surface); }
+.solar-body-jupiter { --surface: var(--jupiter-surface); width: clamp(16px, 3.5vw, 26px); }
+.solar-body-saturn { --surface: var(--saturn-light); width: clamp(13px, 3vw, 21px); }
+.solar-body-saturn::after {
+  content: "";
+  position: absolute;
+  inset: 30% -45%;
+  border: 2px solid var(--saturn-ring);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.solar-body-uranus { --surface: var(--uranus-surface); width: clamp(10px, 2.5vw, 17px); }
+.solar-body-neptune { --surface: var(--neptune-light); width: clamp(10px, 2.5vw, 17px); }
 .universe-scenery { opacity: 0.13; }
 .dark .universe-scenery { opacity: 0.65; }
 .universe-scenery img { object-position: center; }
@@ -479,4 +545,6 @@
   .reveal { opacity: 1; transform: none; }
   .welcome-in { opacity: 1; animation: none; }
   .shooting-star { display: none; }
+  .solar-orbit { animation: none !important; transform: rotate(var(--orbit-angle)); }
+  .solar-motion-control { display: none; }
 }
